@@ -66,5 +66,5 @@ app.post("/api/integrations/discord/duty", requireBot, (req, res) => {
   db.events = db.events.slice(0,500); save(); res.json({ ok:true, units:db.units.length });
 });
 app.get("/api/events", requireAdmin, (_req, res) => res.json(db.events.slice(0,100)));
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.use((_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 app.listen(PORT, "0.0.0.0", () => console.log(`RD-Webseite läuft auf Port ${PORT}`));
